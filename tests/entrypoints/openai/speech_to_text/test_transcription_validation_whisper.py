@@ -303,6 +303,8 @@ async def test_audio_with_timestamp(mary_had_lamb, whisper_client):
         response_format="verbose_json",
         temperature=0.0,
     )
+    assert isinstance(transcription.duration, float)
+    assert transcription.duration > 0
     assert transcription.segments is not None
     assert len(transcription.segments) > 0
     assert transcription.segments[0].avg_logprob is not None
